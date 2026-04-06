@@ -1,8 +1,8 @@
 using System.Diagnostics;
 using System.Text.Json;
-using ChrisCompanion.Models;
+using Chris.Models;
 
-namespace ChrisCompanion.Services;
+namespace Chris.Services;
 
 public interface ITtsSidecarService
 {
@@ -18,6 +18,7 @@ public class TtsSidecarService : IHostedService, ITtsSidecarService, IDisposable
     private StreamReader? _stdout;
     private readonly SemaphoreSlim _semaphore = new(1, 1);
     private bool _isRunning;
+    private readonly TaskCompletionSource _ready = new();
 
     public TtsSidecarService(ILogger<TtsSidecarService> logger, IConfiguration configuration)
     {
@@ -40,17 +41,23 @@ public class TtsSidecarService : IHostedService, ITtsSidecarService, IDisposable
                     return;
                 }
 
+                // Go up two levels from bin/Debug/net10.0/ to reach actual repository root
+                var repoRoot = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", ".."));
+                
                 var startInfo = new ProcessStartInfo
                 {
-                    FileName = "python3",
-                    Arguments = $"\"{fullSidecarPath}\"",
+                    FileName = ResolvePythonBinary(),
+                    Arguments = $"\"{fullSidecarPath}\" \"{repoRoot}\"",
                     RedirectStandardInput = true,
                     RedirectStandardOutput = true,
                     RedirectStandardError = true,
                     UseShellExecute = false,
                     CreateNoWindow = true,
-                    WorkingDirectory = Path.GetDirectoryName(fullSidecarPath) ?? Environment.CurrentDirectory
+                    WorkingDirectory = repoRoot
                 };
+
+                _logger.LogInformation("TTS sidecar starting with python: {PythonPath}, args: {Arguments}, working dir: {WorkingDir}", 
+                    startInfo.FileName, startInfo.Arguments, startInfo.WorkingDirectory);
 
                 _process = Process.Start(startInfo) ?? throw new InvalidOperationException("Failed to start TTS sidecar");
 
@@ -65,6 +72,7 @@ public class TtsSidecarService : IHostedService, ITtsSidecarService, IDisposable
                 _process.BeginErrorReadLine();
 
                 _isRunning = true;
+                _ready.TrySetResult();
                 _logger.LogInformation("TTS sidecar started");
             }
             catch (Exception ex)
@@ -76,6 +84,16 @@ public class TtsSidecarService : IHostedService, ITtsSidecarService, IDisposable
 
     public async Task<string?> GenerateSpeechAsync(string text, CancellationToken ct = default)
     {
+        try
+        {
+            await _ready.Task.WaitAsync(TimeSpan.FromSeconds(10), ct);
+        }
+        catch
+        {
+            _logger.LogWarning("TTS sidecar failed to become ready in time");
+            return null;
+        }
+        
         if (!_isRunning || _stdin == null || _stdout == null)
         {
             _logger.LogWarning("TTS sidecar not running");
@@ -135,6 +153,59 @@ public class TtsSidecarService : IHostedService, ITtsSidecarService, IDisposable
         }
 
         _isRunning = false;
+    }
+
+    private static string ResolvePythonBinary()
+    {
+        // Prefer virtual environment python if available - look in repo root
+        // AppDomain.CurrentDomain.BaseDirectory is Chris/bin/Debug/net10.0/
+        // Go up two levels: ../.. to get to actual repository root where venv exists
+        var repoRoot = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", ".."));
+        
+        var venvPaths = new[]
+        {
+            Path.Combine(repoRoot, "venv", "bin", "python3"),
+            Path.Combine(repoRoot, "venv", "bin", "python"),
+            Path.Combine(repoRoot, ".venv", "bin", "python3"),
+            Path.Combine(repoRoot, ".venv", "bin", "python")
+        };
+        
+        foreach (var venvPath in venvPaths)
+        {
+            if (File.Exists(venvPath))
+            {
+                try
+                {
+                    var p = Process.Start(new ProcessStartInfo
+                    {
+                        FileName = venvPath, Arguments = "--version",
+                        RedirectStandardOutput = true, RedirectStandardError = true,
+                        UseShellExecute = false
+                    });
+                    p?.WaitForExit(2000);
+                    if (p?.ExitCode == 0) return venvPath;
+                }
+                catch { }
+            }
+        }
+        
+        // Fall back to system python
+        foreach (var bin in new[] { "python3", "python" })
+        {
+            try
+            {
+                var p = Process.Start(new ProcessStartInfo
+                {
+                    FileName = bin, Arguments = "--version",
+                    RedirectStandardOutput = true, RedirectStandardError = true,
+                    UseShellExecute = false
+                });
+                p?.WaitForExit(2000);
+                if (p?.ExitCode == 0) return bin;
+            }
+            catch { }
+        }
+        return "python3";
     }
 
     public void Dispose()

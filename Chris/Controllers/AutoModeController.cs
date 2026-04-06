@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
-using ChrisCompanion.Models;
-using ChrisCompanion.Services;
+using Chris.Models;
+using Chris.Services;
 
-namespace ChrisCompanion.Controllers;
+namespace Chris.Controllers;
 
 [ApiController]
 [Route("auto-mode")]

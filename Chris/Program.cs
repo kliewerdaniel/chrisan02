@@ -1,4 +1,4 @@
-using ChrisCompanion.Services;
+using Chris.Services;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -41,7 +41,7 @@ builder.Services.AddHostedService(sp => (TtsSidecarService)sp.GetRequiredService
 builder.Services.AddSingleton<IMemoryService, MemoryService>();
 builder.Services.AddSingleton<IPersonaService, PersonaService>();
 builder.Services.AddSingleton<IConversationService, ConversationService>();
-builder.Services.AddSingleton<IAutoModeService, ChrisCompanion.Services.AutoModeService>();
+builder.Services.AddSingleton<IAutoModeService, Chris.Services.AutoModeService>();
 builder.Services.AddSingleton<DatabaseService>();
 
 var app = builder.Build();

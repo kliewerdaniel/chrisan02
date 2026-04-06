@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace ChrisCompanion.Models;
+namespace Chris.Models;
 
 public class ChatRequest
 {

@@ -1,8 +1,8 @@
-using ChrisCompanion.Models;
+using Chris.Models;
 using System.Text;
 using System.Text.Json;
 
-namespace ChrisCompanion.Services;
+namespace Chris.Services;
 
 public interface IConversationService
 {

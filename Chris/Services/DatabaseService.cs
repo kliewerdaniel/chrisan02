@@ -1,9 +1,9 @@
 using System.Data;
 using Dapper;
 using Microsoft.Data.Sqlite;
-using ChrisCompanion.Models;
+using Chris.Models;
 
-namespace ChrisCompanion.Services;
+namespace Chris.Services;
 
 public class DatabaseService
 {
@@ -11,7 +11,7 @@ public class DatabaseService
 
     public DatabaseService()
     {
-        var dbPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "companion.db");
+        var dbPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "chris.db");
         _connectionString = $"Data Source={dbPath}";
         InitializeDatabase();
     }

@@ -92,7 +92,7 @@ dotnet run
 ## Step 6: Run Angular Frontend
 
 ```bash
-cd chris-companion
+cd chris-ui
 npm install
 ng serve
 ```
@@ -124,7 +124,7 @@ To build for production deployment:
 
 ```bash
 # Build Angular frontend
-cd chris-companion
+cd chris-ui
 ng build --configuration production --output-path ../ChrisCompanion/wwwroot
 
 # Run .NET backend
@@ -147,7 +147,7 @@ dotnet run --configuration Release
 | TTS not working | Check Python dependencies, ensure you're on Apple Silicon |
 | No LLM responses | Verify llama.cpp server is running on port 8080 |
 | CORS errors | Check Program.cs CORS configuration for development |
-| Database errors | Delete `companion.db` file, it will be recreated automatically |
+| Database errors | Delete `chris.db` file, it will be recreated automatically |
 | Memory extraction not working | Verify regex patterns are correctly ported |
 | Auto mode not sending messages | Ensure auto mode is enabled and you wait 4+ seconds |
 

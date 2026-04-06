@@ -5,8 +5,8 @@ Complete setup and component specifications for the frontend application.
 ## Project Creation
 
 ```bash
-ng new chris-companion --standalone --style=scss --ssr=false
-cd chris-companion
+ng new chris-ui --standalone --style=scss --ssr=false
+cd chris-ui
 ```
 
 ## Required NPM Packages
@@ -18,7 +18,7 @@ npm install @angular/cdk @angular/material
 ## Project Structure
 
 ```
-chris-companion/
+chris-ui/
 ├── src/app/
 │   ├── components/
 │   │   ├── header/

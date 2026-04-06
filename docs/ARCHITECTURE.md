@@ -89,7 +89,7 @@ This document describes every layer of the system in precise detail.
 
 ### SQLite Database
 - **ORM**: Dapper (micro ORM for simplicity and performance)
-- **Database File**: `companion.db` in application root
+- **Database File**: `chris.db` in application root
 - **Table Schema**: Exact match with original Python implementation
 - **Concurrency**: Proper connection management with using statements
 

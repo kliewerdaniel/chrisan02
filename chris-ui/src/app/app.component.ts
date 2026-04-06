@@ -66,12 +66,12 @@ export class AppComponent implements OnInit, OnDestroy {
     });
   }
 
-  onToggleAutoMode(enabled: boolean): void {
+  async onToggleAutoMode(enabled: boolean): Promise<void> {
     this.autoModeEnabled = enabled;
     if (enabled) {
-      this.autoModeService.enable();
+      await this.autoModeService.enable();
     } else {
-      this.autoModeService.disable();
+      await this.autoModeService.disable();
     }
   }
 

@@ -9,15 +9,25 @@ export class AutoModeService {
   private userActivityTime = 0;
   onMessage?: (data: AutoModePollResponse) => void;
 
-  enable(): void {
+  async enable(): Promise<void> {
     this.enabled = true;
     this.userActivityTime = Date.now();
+    await fetch(`${environment.apiUrl}/auto-mode`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ enabled: true })
+    });
     this.startPolling();
   }
 
-  disable(): void {
+  async disable(): Promise<void> {
     this.enabled = false;
     this.stopPolling();
+    await fetch(`${environment.apiUrl}/auto-mode`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ enabled: false })
+    }).catch(() => {});
   }
 
   notifyUserActivity(): void {

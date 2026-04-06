@@ -1,6 +1,6 @@
-using ChrisCompanion.Models;
+using Chris.Models;
 
-namespace ChrisCompanion.Services;
+namespace Chris.Services;
 
 public interface IAutoModeService
 {

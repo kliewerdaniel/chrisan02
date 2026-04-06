@@ -88,6 +88,14 @@ def generate_speech(text: str):
         return _make_silent_wav()
 
 def main():
+    global OUTPUT_DIR, REFERENCE_AUDIO
+    
+    # Set root path from command line argument if provided
+    if len(sys.argv) > 1:
+        root = Path(sys.argv[1])
+        OUTPUT_DIR = root / "audio_outputs"
+        REFERENCE_AUDIO = root / "chris.wav"
+    
     print("[TTS] Sidecar started", file=sys.stderr)
     
     for line in sys.stdin:
