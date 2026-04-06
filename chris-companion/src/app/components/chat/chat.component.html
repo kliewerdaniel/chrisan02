@@ -1,0 +1,15 @@
+<div class="chat-container" #scrollContainer (scroll)="onScroll()">
+  <div class="messages" *ngIf="messages && messages.length > 0; else welcome">
+    <app-message
+      *ngFor="let msg of messages"
+      [message]="msg">
+    </app-message>
+    <app-typing-indicator *ngIf="loading"></app-typing-indicator>
+  </div>
+  <ng-template #welcome>
+    <div class="welcome">
+      <h2>Welcome to Chris</h2>
+      <p>Your local, private voice companion</p>
+    </div>
+  </ng-template>
+</div>

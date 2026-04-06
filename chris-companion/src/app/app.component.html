@@ -1,0 +1,38 @@
+<div class="app-container">
+  <app-header
+    [autoModeEnabled]="autoModeEnabled"
+    (toggleAutoMode)="onToggleAutoMode($event)"
+    (openMemoryPanel)="showMemoryPanel = true"
+    (openPersonaPanel)="showPersonaPanel = true"
+    (openResetModal)="showResetModal = true"
+    (exportConversation)="onExportConversation()"
+    (resetConversation)="onResetConversation()">
+  </app-header>
+
+  <div class="main-content">
+    <app-chat [messages]="chatService.messages$ | async" [loading]="chatService.loading"></app-chat>
+    <app-input-area
+      (sendMessage)="onSendMessage($event)"
+      (userActivity)="onUserActivity()"
+      [disabled]="chatService.loading">
+    </app-input-area>
+  </div>
+
+  <app-memory-panel
+    *ngIf="showMemoryPanel"
+    (close)="showMemoryPanel = false">
+  </app-memory-panel>
+
+  <app-persona-panel
+    *ngIf="showPersonaPanel"
+    (close)="showPersonaPanel = false">
+  </app-persona-panel>
+
+  <app-reset-modal
+    *ngIf="showResetModal"
+    (close)="showResetModal = false"
+    (reset)="onHandleReset($event)">
+  </app-reset-modal>
+
+  <app-toast></app-toast>
+</div>

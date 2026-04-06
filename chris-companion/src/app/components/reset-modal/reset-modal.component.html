@@ -1,0 +1,12 @@
+<div class="modal-overlay" (click)="close.emit()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <h2>Reset</h2>
+    <p>What would you like to reset?</p>
+    <div class="modal-actions">
+      <button mat-button (click)="onReset('conversation')">Reset Conversation</button>
+      <button mat-button (click)="onReset('memories')">Clear Memories</button>
+      <button mat-button (click)="onReset('everything')">Reset Everything</button>
+      <button mat-button (click)="close.emit()">Cancel</button>
+    </div>
+  </div>
+</div>

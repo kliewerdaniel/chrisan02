@@ -1,0 +1,24 @@
+<div class="panel-overlay" (click)="close.emit()">
+  <div class="panel" (click)="$event.stopPropagation()">
+    <div class="panel-header">
+      <h2>Memories</h2>
+      <button mat-icon-button (click)="close.emit()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+    <div class="panel-content">
+      <div class="memory-item" *ngFor="let m of memories; let i = index">
+        <span class="memory-key">{{ m.key }}</span>
+        <span class="memory-value">{{ m.value }}</span>
+        <button mat-icon-button (click)="onDelete(i)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+      <div class="add-memory">
+        <input [(ngModel)]="newKey" placeholder="Key" />
+        <input [(ngModel)]="newValue" placeholder="Value" />
+        <button mat-button (click)="onAdd()">Add</button>
+      </div>
+    </div>
+  </div>
+</div>

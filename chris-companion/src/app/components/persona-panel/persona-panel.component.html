@@ -1,0 +1,17 @@
+<div class="panel-overlay" (click)="close.emit()">
+  <div class="panel" (click)="$event.stopPropagation()">
+    <div class="panel-header">
+      <h2>Persona</h2>
+      <button mat-icon-button (click)="close.emit()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+    <div class="panel-content">
+      <textarea [(ngModel)]="personaJson"></textarea>
+    </div>
+    <div class="panel-footer">
+      <button mat-button (click)="close.emit()">Cancel</button>
+      <button mat-raised-button color="primary" (click)="onSave()">Save</button>
+    </div>
+  </div>
+</div>

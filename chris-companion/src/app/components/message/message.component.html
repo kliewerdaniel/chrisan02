@@ -1,0 +1,8 @@
+<div class="message" [class.user]="message.role === 'user'" [class.assistant]="message.role === 'assistant'">
+  <div class="bubble">
+    <p>{{ message.content }}</p>
+  </div>
+  <div class="meta">
+    <span class="timestamp">{{ message.timestamp * 1000 | date:'shortTime' }}</span>
+  </div>
+</div>
